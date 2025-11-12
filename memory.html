@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Love Storage 💖</title>
+
+<style>
+:root{
+  --bg:#fff3f8;
+  --card:#ffffffcc;
+  --border:#f5c2c7;
+  --accent:#ff4081;
+  --text:#2c2c2c;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+}
+
+header{
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  font-weight:700;
+  background:var(--accent);
+  color:white;
+  position:fixed;
+  top:0; left:0; right:0;
+}
+
+.main{
+  margin-top:80px;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 3px 8px rgba(0,0,0,.1);
+  max-width:360px;
+  margin:auto;
+}
+
+input{
+  width:90%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:10px 0;
+  font-size:15px;
+}
+
+button{
+  width:94%;
+  padding:12px;
+  background:var(--accent);
+  color:white;
+  font-weight:700;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:10px;
+}
+button:hover{
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<header>💾 Save My Love</header>
+
+<div class="main">
+  <div class="card">
+    <h3>💞 Personal Info</h3>
+
+    <input type="text" id="myName" placeholder="My Name">
+    <input type="text" id="loverName" placeholder="My Lover Name">
+
+    <button onclick="saveLove()">💖 Save</button>
+  </div>
+</div>
+
+<script>
+// ✅ Load saved names on page load
+window.onload = () => {
+  document.getElementById("myName").value = localStorage.getItem("myName") || "";
+  document.getElementById("loverName").value = localStorage.getItem("loverName") || "";
+};
+
+// ✅ Save to Local Storage
+function saveLove(){
+  const myName = document.getElementById("myName").value.trim();
+  const loverName = document.getElementById("loverName").value.trim();
+
+  if(myName === "" || loverName === ""){
+    alert("❗ தயவு செய்து இரண்டு பெயர்களையும் உள்ளிடவும்!");
+    return;
+  }
+
+  localStorage.setItem("myName", myName);
+  localStorage.setItem("loverName", loverName);
+
+  alert("✅ Love Saved Successfully 💖");
+}
+</script>
+
+</body>
+</html>

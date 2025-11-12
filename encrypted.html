@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Encryption</title>
+
+<style>
+:root{
+  --bg:#eef3f8;
+  --card:#ffffffcc;
+  --border:#d7e0ea;
+  --accent:#007bff;
+  --accent2:#009f7b;
+  --text:#1c1c1c;
+  --blur:blur(18px);
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+*,button,a{transition:0.25s;}
+
+header{
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  font-weight:700;
+  position:fixed;
+  top:0;left:0;right:0;
+  background:blue;
+  backdrop-filter:var(--blur);
+  border-bottom:1px solid var(--border);
+  z-index:10;
+  color:white;
+}
+.menu-btn{
+  position:absolute;
+  left:14px;
+  font-size:26px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  color:white;
+}
+
+.sidebar{
+  width:250px;
+  background:#ffffffdd;
+  backdrop-filter:var(--blur);
+  position:fixed;
+  top:0;bottom:0;left:-260px;
+  padding-top:75px;
+  border-right:1px solid var(--border);
+  z-index:20;
+}
+.sidebar.open{left:0;}
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 22px;
+  font-size:17px;
+  color:var(--text);
+  text-decoration:none;
+  border-bottom:1px solid #f1f4f6;
+  font-weight:500;
+}
+.sidebar a:hover{
+  background:#f8fffd;
+  color:var(--accent);
+  padding-left:28px;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#0006;
+  display:none;
+  z-index:15;
+}
+.overlay.show{display:block;}
+
+.main{
+  position:absolute;
+  top:65px;bottom:65px;left:0;right:0;
+  overflow-y:auto;
+  padding:18px;
+}
+
+/* Workout Card */
+.work-card{
+  background:var(--card);
+  padding:18px;
+  border-radius:16px;
+  margin-bottom:12px;
+  border:1px solid var(--border);
+  box-shadow:0 6px 14px rgba(0,0,0,.08);
+  cursor:pointer;
+}
+.work-card:hover{
+  transform:scale(1.02);
+  border-color:var(--accent);
+}
+.work-card h3{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+}
+.work-card p{
+  margin:5px 0 0;
+  font-size:14px;
+  opacity:.7;
+}
+
+.section-title{
+  font-size:17px;
+  font-weight:700;
+  margin:16px 0 8px;
+}
+
+/* Bottom Nav */
+.bottom{
+  height:60px;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  background:#ffffffcc;
+  border-top:1px solid var(--border);
+}
+.bottom button{
+  background:none;
+  border:none;
+  font-size:13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  opacity:.6;
+  cursor:pointer;
+  font-weight:600;
+}
+.bottom button.active,
+.bottom button:hover{
+  opacity:1;
+  color:var(--accent);
+  transform:scale(1.1);
+}
+.bottom button span{
+  font-size:22px;
+}
+
+<!-- Encrypt  -->
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+h1 { margin-bottom: 20px; font-size: 28px; color: #333; }
+label, select, input, textarea, button { margin: 8px 0; }
+textarea, input {
+  width: 100%; padding: 12px; border: 2px solid #ddd;
+  border-radius: 12px; font-size: 16px; outline: none;
+  transition: 0.3s; box-sizing: border-box;
+}
+textarea:focus, input:focus {
+  border-color: #66a6ff; box-shadow: 0 0 8px rgba(102,166,255,0.4);
+}
+.container button {
+  background: #66a6ff; color: white; border: none;
+  padding: 12px 20px; border-radius: 12px; cursor: pointer;
+  font-size: 16px; transition: 0.3s; margin: 5px 2px;
+}
+button:hover { background: #557fe6; }
+.copy-btn { background: #28c76f; }
+.copy-btn:hover { background: #20a65a; }
+.button-group { display: flex; justify-content: center; flex-wrap: wrap; }
+
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  
+🔐 Encryption
+</header>
+
+<div id="sidebar" class="sidebar">
+  <a href="index.html">❤️ Dashboard</a>
+  <a href="encrypted.html">🔐 Encrypt</a>
+  <a href="message.html">💬 Message</a>
+  <a href="game.html">🎲 Game</a>
+  <a href="memory.html">📝Memory</a>
+  <a href="premium.html">✨ Premium</a>
+</div>
+
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+<center>
+
+
+<div class="main">
+
+<div class="container">
+  <h1>🔐 Secret Encryption</h1>
+  <h3>Password Expiry System</h3>  
+  <label for="mapSelect">Select Encryption Map:</label>
+  <select id="mapSelect">
+    <option value="map1">Map 1</option>
+    <option value="map2">Map 2</option>
+    <option value="map3">Map 3</option>
+    <option value="map4">Map 4</option>
+    <option value="map5">Map 5</option>
+    <option value="map6">Map 6</option>
+    <option value="map7">Map 7</option>
+    <option value="map8">Map 8</option>
+    <option value="map9">Map 9</option>
+    <option value="map10">Map 10</option>
+  </select>
+
+  <input type="password" id="mapPassword" placeholder="Enter map password" />
+
+  <textarea id="inputText" placeholder="Type text or encrypted symbols here..." rows="4"></textarea>
+
+  <div class="button-group">
+    <button  onclick="encrypt()">Encrypt</button>
+    <button     onclick="decrypt()">Decrypt</button>
+    <button class="copy-btn" onclick="copyResult()">Copy Result</button>
+  </div>
+
+  <textarea id="outputText" placeholder="Result will appear here..." rows="4" readonly></textarea>
+
+</div>
+
+</center>
+
+
+<div class="bottom">
+  <button " onclick="location.href='index.html'"><span>❤️</span>Love</button>
+  <button class="active onclick="location.href='encrypted.html'"><span>🔐</span>Encrypt</button>
+  <button onclick="location.href='message.html'"><span>💬</span>Message</button>
+  <button onclick="location.href='game.html'"><span>🎲</span>Game</button>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+
+
+
+
+
+
+
+
+
+// 🔹 Encryption Maps (shortened for demo, you can use full set)
+const maps = {
+  map1:{a:'∆',b:'©',c:'√',d:'µ',e:'¶',f:'@',g:'¥',h:'∑',i:'∫',j:'•',k:'$',l:'∞',m:'≈',n:'&',o:'?',p:'£',q:'°',r:'!',s:'^',t:'`',u:'π',v:'ƒ',w:'>',x:'∂',y:'~',z:')',0:'Ω',1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8',9:'9',' ':'>'},
+  map2:{a:'©',b:'∆',c:'¶',d:'$',e:'•',f:'∞',g:'¥',h:'≈',i:'∑',j:'√',k:'&',l:'π',m:'?',n:'°',o:'!',p:'`',q:'£',r:'^',s:'~',t:'µ',u:'∂',v:'ƒ',w:'>',x:'@',y:')',z:'1',0:'Ω',1:'2',2:'3',3:'4',4:'5',5:'6',6:'7',7:'8',8:'9',9:'0',' ':'>'},
+  map3:{a:'√',b:'•',c:'≈',d:'¥',e:'?',f:'∆',g:'©',h:'^',i:'!',j:'µ',k:'@',l:'¶',m:'π',n:'£',o:'`',p:'>',q:'∞',r:'∂',s:'°',t:'1',u:'2',v:'3',w:'4',x:'5',y:'6',z:'7',0:'Ω',1:'8',2:'9',3:'0',4:'∑',5:'$',6:')',7:'&',8:'~',9:'`',' ':'>'},
+  map4:{a:'µ',b:'∂',c:'∑',d:'°',e:'£',f:'π',g:'?',h:'∞',i:'•',j:'©',k:'≈',l:'∆',m:'√',n:'!',o:'¥',p:'^',q:'@',r:'`',s:'>',t:'1',u:'2',v:'3',w:'4',x:'5',y:'6',z:'7',0:'Ω',1:'8',2:'9',3:'0',4:'$',5:'&',6:')',7:'~',8:'¶',9:'π',' ':'>'},
+  map5:{a:'©',b:'√',c:'∆',d:'¶',e:'µ',f:'¥',g:'?',h:'!',i:'@',j:'°',k:'•',l:'&',m:'≈',n:'`',o:'^',p:'£',q:'π',r:'>',s:'∑',t:'∞',u:'∂',v:')',w:'1',x:'2',y:'3',z:'4',0:'Ω',1:'5',2:'6',3:'7',4:'8',5:'9',6:'0',7:'$',8:'~',9:'¶',' ':'>'},
+  map6:{a:'!',b:'©',c:'√',d:'•',e:'µ',f:'@',g:'?',h:'∆',i:'∑',j:'≈',k:'°',l:'¥',m:'^',n:'&',o:'¶',p:'£',q:'`',r:'π',s:'>',t:'∞',u:'∂',v:')',w:'1',x:'2',y:'3',z:'4',0:'Ω',1:'5',2:'6',3:'7',4:'8',5:'9',6:'0',7:'$',8:'~',9:'¶',' ':'>'},
+  map7:{a:'∆',b:'µ',c:'¶',d:'©',e:'√',f:'?',g:'∞',h:'•',i:'!',j:'¥',k:'≈',l:'°',m:'&',n:'`',o:'@',p:'π',q:'£',r:'^',s:'>',t:'∂',u:')',v:'1',w:'2',x:'3',y:'4',z:'5',0:'Ω',1:'6',2:'7',3:'8',4:'9',5:'0',6:'$',7:'~',8:'¶',9:'π',' ':'>'},
+  map8:{a:'©',b:'∆',c:'µ',d:'•',e:'?',f:'√',g:'!',h:'¶',i:'°',j:'¥',k:'≈',l:'&',m:'@',n:'`',o:'^',p:'π',q:'£',r:'>',s:'∑',t:'∞',u:'∂',v:')',w:'1',x:'2',y:'3',z:'4',0:'Ω',1:'5',2:'6',3:'7',4:'8',5:'9',6:'0',7:'$',8:'~',9:'¶',' ':'>'},
+  map9:{a:'µ',b:'√',c:'∆',d:'©',e:'?',f:'¶',g:'!',h:'∞',i:'•',j:'¥',k:'≈',l:'°',m:'&',n:'`',o:'@',p:'π',q:'£',r:'^',s:'>',t:'∂',u:')',v:'1',w:'2',x:'3',y:'4',z:'5',0:'Ω',1:'6',2:'7',3:'8',4:'9',5:'0',6:'$',7:'~',8:'¶',9:'π',' ':'>'},
+  map10:{a:'©',b:'µ',c:'∆',d:'√',e:'•',f:'?',g:'!',h:'¶',i:'°',j:'¥',k:'≈',l:'&',m:'@',n:'`',o:'^',p:'π',q:'£',r:'>',s:'∑',t:'∞',u:'∂',v:')',w:'1',x:'2',y:'3',z:'4',0:'Ω',1:'5',2:'6',3:'7',4:'8',5:'9',6:'0',7:'$',8:'~',9:'¶',' ':'>'}
+};
+
+// 🔹 Passwords + Expiry DateTime (yyyy-mm-dd hh:mm:ss)
+const mapPasswords = {
+  map1:{pwd:'abc123', expiry:'2025-12-06 12:24:00'},
+  map2:{pwd:'xyz789', expiry:'2025-10-07 09:30:00'},
+  map3:{pwd:'pass456', expiry:'2025-10-07 23:59:59'},
+  map4:{pwd:'key321', expiry:'2025-10-08 15:00:00'},
+  map5:{pwd:'lock987', expiry:'2025-10-08 18:00:00'},
+  map6:{pwd:'safe654', expiry:'2025-10-09 10:10:00'},
+  map7:{pwd:'code852', expiry:'2025-10-09 20:00:00'},
+  map8:{pwd:'data963', expiry:'2025-10-10 05:30:00'},
+  map9:{pwd:'secret741', expiry:'2025-11-28 22:00:00'},
+  map10:{pwd:'map159', expiry:'2025-11-28 00:00:00'}
+};
+
+// 🔹 Helper: Get selected map
+function getSelectedMap() {
+  return document.getElementById("mapSelect").value;
+}
+
+// 🔹 Password + Expiry Verify
+function verifyPassword() {
+  const selected = getSelectedMap();
+  const entered = document.getElementById("mapPassword").value;
+  const data = mapPasswords[selected];
+
+  if(entered !== data.pwd) {
+    alert("❌ Wrong Password!");
+    return false;
+  }
+  const now = new Date();
+  const expiry = new Date(data.expiry.replace(" ","T"));
+  if(now > expiry) {
+    alert("⏰ Password Expired!");
+    return false;
+  }
+  return true;
+}
+
+// 🔹 Encrypt
+function encrypt() {
+  if(!verifyPassword()) return;
+  const map = maps[getSelectedMap()];
+  const text = document.getElementById("inputText").value.toLowerCase();
+  let result = "";
+  for(let ch of text) result += map[ch] || ch;
+  document.getElementById("outputText").value = result;
+}
+
+// 🔹 Decrypt
+function decrypt() {
+  if(!verifyPassword()) return;
+  const map = maps[getSelectedMap()];
+  const reverseMap = Object.fromEntries(Object.entries(map).map(([k,v])=>[v,k]));
+  const text = document.getElementById("inputText").value;
+  let result = "";
+  for(let ch of text) result += reverseMap[ch] || ch;
+  document.getElementById("outputText").value = result;
+}
+
+// 🔹 Copy Result
+function copyResult() {
+  const output = document.getElementById("outputText");
+  output.select();
+  navigator.clipboard.writeText(output.value)
+    .then(()=> alert("✅ Copied to Clipboard"))
+    .catch(()=> alert("❌ Failed to copy"));
+}
+
+
+
+
+</script>
+
+</body>
+</html>
